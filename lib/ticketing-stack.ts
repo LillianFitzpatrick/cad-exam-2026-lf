@@ -95,6 +95,7 @@ export class TicketingStack extends cdk.Stack {
       timeout: cdk.Duration.seconds(15),
       memorySize: 128,
       environment: {
+        TABLE_NAME: ordersTable.tableName,
         REGION: "eu-west-1",
       },
     });
@@ -126,6 +127,17 @@ export class TicketingStack extends cdk.Stack {
       maxBatchingWindow: cdk.Duration.seconds(10),
     });
 
+    // Did not get to finish question 4
+    //ticketingTopic.addSubscription(
+    //  new subs.LambdaSubscription(ordersQueue, {
+    //    filterPolicyWithMessageBody: {
+         //orderId:sns.FilterOrPolicy.filter(
+      
+     //      ,
+    //    }),
+      //  },
+   //   })
+   // );
 
     // Permissions
 
